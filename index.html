@@ -66,6 +66,24 @@ figure img{width:100%;height:auto;background:#fff}
 figcaption{font-size:14.5px;line-height:1.5;text-align:center;margin-top:10px;color:var(--soft)}
 figcaption b{color:var(--ink)}
 
+/* Figure 1: promises vs evidence */
+.pe-box{background:light-dark(#fbf6ea,#2b2b2b);border-radius:18px;padding:clamp(20px,3.2vw,40px);box-shadow:0 1px 0 rgba(0,0,0,.04)}
+.pe-title{font:800 clamp(20px,2.2vw,27px)/1.2 Raleway,sans-serif;margin-bottom:18px}
+.pe-heads,.pe-row{display:grid;grid-template-columns:minmax(0,1fr) 56px minmax(0,1.15fr);align-items:stretch}
+.pe-heads{font:800 12.5px/1.2 Raleway,sans-serif;letter-spacing:.09em;text-transform:uppercase;color:var(--soft);margin-bottom:10px}
+.pe-rows{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.pe-myth{display:flex;align-items:center;gap:14px;padding:16px 18px;border-radius:14px;background:var(--tone);color:#1d2320}
+.pe-ic{flex:none;width:46px;height:46px;border-radius:50%;background:#fff;display:grid;place-items:center;color:var(--deep);box-shadow:0 2px 0 rgba(0,0,0,.08)}
+.pe-ic svg{width:26px;height:26px}
+.pe-myth b,.pe-ev b{display:block;font:800 16.5px/1.3 Raleway,sans-serif}
+.pe-myth small{display:block;font-size:14px;line-height:1.4;margin-top:3px;opacity:.8}
+.pe-row .arr{width:44px;height:24px;align-self:center;justify-self:center;color:var(--deep)}
+.pe-ev{padding:14px 18px 14px 20px;border-radius:14px;background:light-dark(#fff,#3a3a3a);border:2px solid var(--deep);border-left-width:8px}
+.pe-ev b{color:light-dark(var(--deep),var(--tone))}
+.pe-ev span{display:block;font-size:15px;line-height:1.5;margin-top:4px}
+.pe-row.y{--tone:#f7e3a1;--deep:#a47e0c}.pe-row.b{--tone:#bcdcea;--deep:#2f7fae}.pe-row.g{--tone:#c3e4d3;--deep:#2e8a63}.pe-row.p{--tone:#f5c4bd;--deep:#c4554a}
+@media(max-width:640px){.pe-heads{display:none}.pe-row{grid-template-columns:minmax(0,1fr)}.pe-row .arr{rotate:90deg;margin:4px 0}}
+
 /* premium vs non-premium */
 .vs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:1.6em 0}
 .vs div{padding:20px 22px;background:var(--tint)}
@@ -188,8 +206,33 @@ main::after{content:"";display:block;height:clamp(40px,5vw,64px)}
     <p>Horowitch briefly acknowledges the other dimensions of literacy that Kucer talks about, but still holds firm to her belief in the primacy of the linguistic dimension.</p>
   </div>
 
-  <figure class="wide">
-    <img src="images/myth-vs-evidence.png" width="1344" height="812" alt="Chart titled 'The literacy myth promises more than the evidence delivers.' Four promises on the left each point to evidence on the right. Logical, abstract thinking (Luria's peasants, via Horowitch) leads to 'Not from literacy alone': Vai literacy learned outside school brought no such gain (Scribner and Cole; Gee 55-56). Economic development and wealth (Gee, Social Linguistics 47) leads to 'Sweden: literate but poor': near-universal reading amid widespread poverty, no economic takeoff (Gee 53). Equality, democracy, morality (Gee, Kucer) leads to 'Literacy taught conformity': Swedish reading served church and state, not dissent or critique (Gee 54-55). Equal rewards for every reader leads to 'Two grades, unequal returns': 20% of adults read 80% of books (Horowitch); Matthew Effect (Gee, 'Old and the New' 419-20).">
+  <figure class="wide pe">
+    <div class="pe-box">
+      <h3 class="pe-title">The literacy myth promises more than the evidence delivers</h3>
+      <div class="pe-heads" aria-hidden="true"><span>What the myth promises</span><span></span><span>What the evidence shows</span></div>
+      <ol class="pe-rows">
+        <li class="pe-row y">
+          <div class="pe-myth"><span class="pe-ic"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 4a8 8 0 0 0-4.6 14.5V22h9.2v-3.5A8 8 0 0 0 16 4z"/><path d="M12.5 26h7M14 29.5h4"/></svg></span><span><b>Logical, abstract thinking</b><small>Luria&rsquo;s peasants, via Horowitch</small></span></div>
+          <svg class="arr" viewBox="0 0 48 24" aria-hidden="true"><path d="M2 12h38" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-dasharray="1 7"/><path d="M34 4l10 8-10 8" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <div class="pe-ev"><b>Not from literacy alone</b><span>Vai literacy learned outside school brought no such gain (Scribner and Cole; Gee 55-56)</span></div>
+        </li>
+        <li class="pe-row b">
+          <div class="pe-myth"><span class="pe-ic"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 27h22M8 27v-6M13 27v-9M18 27v-12M23 27V9"/><path d="M6 16l7-6 5 3 8-8M22 5h4v4"/></svg></span><span><b>Economic development and wealth</b><small>Gee, <i>Social Linguistics</i> 47</small></span></div>
+          <svg class="arr" viewBox="0 0 48 24" aria-hidden="true"><path d="M2 12h38" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-dasharray="1 7"/><path d="M34 4l10 8-10 8" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <div class="pe-ev"><b>Sweden: literate but poor</b><span>Near-universal reading amid widespread poverty, no economic takeoff (Gee 53)</span></div>
+        </li>
+        <li class="pe-row g">
+          <div class="pe-myth"><span class="pe-ic"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 5v22M10 27h12M6 9h20M6 9l-4 8h8zM26 9l-4 8h8z"/></svg></span><span><b>Equality, democracy, morality</b><small>Gee, Kucer</small></span></div>
+          <svg class="arr" viewBox="0 0 48 24" aria-hidden="true"><path d="M2 12h38" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-dasharray="1 7"/><path d="M34 4l10 8-10 8" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <div class="pe-ev"><b>Literacy taught conformity</b><span>Swedish reading served church and state, not dissent or critique (Gee 54-55)</span></div>
+        </li>
+        <li class="pe-row p">
+          <div class="pe-myth"><span class="pe-ic"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7c4-1.5 8-1.5 12 1 4-2.5 8-2.5 12-1v18c-4-1.5-8-1.5-12 1-4-2.5-8-2.5-12-1z"/><path d="M16 8v18"/></svg></span><span><b>Equal rewards for every reader</b></span></div>
+          <svg class="arr" viewBox="0 0 48 24" aria-hidden="true"><path d="M2 12h38" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-dasharray="1 7"/><path d="M34 4l10 8-10 8" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <div class="pe-ev"><b>Two grades, unequal returns</b><span>20% of adults read 80% of books (Horowitch); Matthew Effect (Gee, &ldquo;Old and the New&rdquo; 419-20)</span></div>
+        </li>
+      </ol>
+    </div>
     <figcaption><b>Figure 1.</b> The literacy myth promises more than the evidence delivers. <i>Image generated using Claude Opus 5.5 from a table created by me.</i></figcaption>
   </figure>
 
