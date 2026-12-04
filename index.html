@@ -12,18 +12,20 @@
 /* VOICE: a student Key Word page, like the Adobe Express pages the class site links to: calm, readable, image-led.
    IDEA: an Adobe Express "Page": full-screen cover, one reading column, full-bleed image bands and numbered figures.
    PICTURE: a doodled cover of an open book sending up the myth's promises over watercolour blots, like the Hybridity cover.
-   COLOUR and TYPE: white column, ink #1d2320, link blue #2f7fae; dark theme borrows the "nightcap" page (#333, #e3e1df, #a6c1d1). Raleway 800/900 + Lato.
+   COLOUR and TYPE: white column, ink #1d2320, link blue #2a6f99; dark theme borrows the "nightcap" page (#333, #e3e1df, #a6c1d1). Raleway 800/900 + Lato.
    LAYOUT: cover stays put while the page slides over it; 680px column; bands break out full width; dark-grey footer bar. */
 :root{color-scheme:light dark;
   --bg:light-dark(#ffffff,#333333);--ink:light-dark(#1d2320,#e3e1df);--soft:light-dark(#5b605d,#b9b6b2);
-  --link:light-dark(#2f7fae,#a6c1d1);--rule:light-dark(#d9d9d9,#555555);--tint:light-dark(#f4f5f5,#3b3b3b);
+  --link:light-dark(#2a6f99,#a6c1d1);--rule:light-dark(#d9d9d9,#555555);--tint:light-dark(#f4f5f5,#3b3b3b);
   --slate:#3f5468}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 clamp(17px,1.25vw,19px)/1.75 Lato,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
 a{color:var(--link);text-underline-offset:3px}
-a:focus-visible,button:focus-visible{outline:3px solid #f2c94c;outline-offset:3px}
+a:focus-visible,button:focus-visible{outline:3px solid light-dark(#1f5f8b,#f2c94c);outline-offset:3px}
+.card :focus-visible{outline-color:#f2c94c}
+.sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
 img{max-width:100%;display:block}
 h1,h2,h3{text-wrap:balance;margin:0}
 p{margin:0 0 1.35em}
@@ -85,7 +87,7 @@ figcaption b{color:var(--ink)}
 .pe-ev{padding:14px 18px 14px 20px;border-radius:14px;background:light-dark(#fff,#3a3a3a);border:2px solid var(--deep);border-left-width:8px}
 .pe-ev b{color:light-dark(var(--deep),var(--tone))}
 .pe-ev span{display:block;font-size:15px;line-height:1.5;margin-top:4px}
-.pe-row.y{--tone:#f7e3a1;--deep:#a47e0c}.pe-row.b{--tone:#bcdcea;--deep:#2f7fae}.pe-row.g{--tone:#c3e4d3;--deep:#2e8a63}.pe-row.p{--tone:#f5c4bd;--deep:#c4554a}
+.pe-row.y{--tone:#f7e3a1;--deep:#8c6c0a}.pe-row.b{--tone:#bcdcea;--deep:#2c78a4}.pe-row.g{--tone:#c3e4d3;--deep:#2b805c}.pe-row.p{--tone:#f5c4bd;--deep:#c04a3f}
 @media(max-width:640px){.pe-heads{display:none}.pe-row{grid-template-columns:minmax(0,1fr)}.pe-row .arr{rotate:90deg;margin:4px 0}}
 
 /* premium vs non-premium */
@@ -233,24 +235,24 @@ main::after{content:"";display:block;height:clamp(40px,5vw,64px)}
       <div class="pe-heads" aria-hidden="true"><span>What the myth promises</span><span></span><span>What the evidence shows</span></div>
       <ol class="pe-rows">
         <li class="pe-row y">
-          <div class="pe-myth"><span class="pe-ic"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 4a8 8 0 0 0-4.6 14.5V22h9.2v-3.5A8 8 0 0 0 16 4z"/><path d="M12.5 26h7M14 29.5h4"/></svg></span><span><b>Logical, abstract thinking</b></span></div>
+          <div class="pe-myth"><span class="pe-ic"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 4a8 8 0 0 0-4.6 14.5V22h9.2v-3.5A8 8 0 0 0 16 4z"/><path d="M12.5 26h7M14 29.5h4"/></svg></span><span><span class="sr-only">Myth: </span><b>Logical, abstract thinking</b></span></div>
           <svg class="arr" viewBox="0 0 48 24" aria-hidden="true"><path d="M2 12h38" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-dasharray="1 7"/><path d="M34 4l10 8-10 8" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          <div class="pe-ev"><b>Not from literacy alone</b><span>Vai literacy did not correspond to an increase in abstract thinking (<a class="cite" href="#wc-gee-social">Gee, <i>Social Linguistics</i> 55-56</a>)</span></div>
+          <div class="pe-ev"><span class="sr-only">Evidence: </span><b>Not from literacy alone</b><span>Vai literacy did not correspond to an increase in abstract thinking (<a class="cite" href="#wc-gee-social">Gee, <i>Social Linguistics</i> 55-56</a>)</span></div>
         </li>
         <li class="pe-row b">
-          <div class="pe-myth"><span class="pe-ic"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 27h22M8 27v-6M13 27v-9M18 27v-12M23 27V9"/><path d="M6 16l7-6 5 3 8-8M22 5h4v4"/></svg></span><span><b>Economic development and wealth</b></span></div>
+          <div class="pe-myth"><span class="pe-ic"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 27h22M8 27v-6M13 27v-9M18 27v-12M23 27V9"/><path d="M6 16l7-6 5 3 8-8M22 5h4v4"/></svg></span><span><span class="sr-only">Myth: </span><b>Economic development and wealth</b></span></div>
           <svg class="arr" viewBox="0 0 48 24" aria-hidden="true"><path d="M2 12h38" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-dasharray="1 7"/><path d="M34 4l10 8-10 8" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          <div class="pe-ev"><b>Sweden: literate but poor</b><span>Near-universal reading amid widespread poverty, no economic takeoff (<a class="cite" href="#wc-gee-social">Gee, <i>Social Linguistics</i> 53</a>)</span></div>
+          <div class="pe-ev"><span class="sr-only">Evidence: </span><b>Sweden: literate but poor</b><span>Near-universal reading amid widespread poverty, no economic takeoff (<a class="cite" href="#wc-gee-social">Gee, <i>Social Linguistics</i> 53</a>)</span></div>
         </li>
         <li class="pe-row g">
-          <div class="pe-myth"><span class="pe-ic"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 5v22M10 27h12M6 9h20M6 9l-4 8h8zM26 9l-4 8h8z"/></svg></span><span><b>Equality, democracy, morality</b></span></div>
+          <div class="pe-myth"><span class="pe-ic"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 5v22M10 27h12M6 9h20M6 9l-4 8h8zM26 9l-4 8h8z"/></svg></span><span><span class="sr-only">Myth: </span><b>Equality, democracy, morality</b></span></div>
           <svg class="arr" viewBox="0 0 48 24" aria-hidden="true"><path d="M2 12h38" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-dasharray="1 7"/><path d="M34 4l10 8-10 8" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          <div class="pe-ev"><b>Literacy taught conformity</b><span>Swedish reading served church and state, not dissent or critique (<a class="cite" href="#wc-gee-social">Gee, <i>Social Linguistics</i> 54-55</a>)</span></div>
+          <div class="pe-ev"><span class="sr-only">Evidence: </span><b>Literacy taught conformity</b><span>Swedish reading served church and state, not dissent or critique (<a class="cite" href="#wc-gee-social">Gee, <i>Social Linguistics</i> 54-55</a>)</span></div>
         </li>
         <li class="pe-row p">
-          <div class="pe-myth"><span class="pe-ic"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7c4-1.5 8-1.5 12 1 4-2.5 8-2.5 12-1v18c-4-1.5-8-1.5-12 1-4-2.5-8-2.5-12-1z"/><path d="M16 8v18"/></svg></span><span><b>Equal rewards for every reader</b></span></div>
+          <div class="pe-myth"><span class="pe-ic"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7c4-1.5 8-1.5 12 1 4-2.5 8-2.5 12-1v18c-4-1.5-8-1.5-12 1-4-2.5-8-2.5-12-1z"/><path d="M16 8v18"/></svg></span><span><span class="sr-only">Myth: </span><b>Equal rewards for every reader</b></span></div>
           <svg class="arr" viewBox="0 0 48 24" aria-hidden="true"><path d="M2 12h38" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-dasharray="1 7"/><path d="M34 4l10 8-10 8" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          <div class="pe-ev"><b>Two grades, unequal returns</b><span>20% of adults read 80% of books (<a class="cite" href="#wc-horowitch">Horowitch</a>); Matthew Effect (<a class="cite" href="#wc-gee-old">Gee, &ldquo;Old and the New&rdquo; 419-20</a>)</span></div>
+          <div class="pe-ev"><span class="sr-only">Evidence: </span><b>Two grades, unequal returns</b><span>20% of adults read 80% of books (<a class="cite" href="#wc-horowitch">Horowitch</a>); Matthew Effect (<a class="cite" href="#wc-gee-old">Gee, &ldquo;Old and the New&rdquo; 419-20</a>)</span></div>
         </li>
       </ol>
     </div>
