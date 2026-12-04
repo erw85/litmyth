@@ -61,13 +61,6 @@ blockquote{margin:1.6em 0;padding:2px 0 2px 20px;border-left:3px solid var(--rul
 .split .pic svg{width:100%;max-width:440px;height:auto;display:block;margin:0 auto}
 .split .txt{max-width:560px;padding-right:20px}
 
-/* photo-grid of the four promises */
-.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:1.6em 0 .6em}
-.tile{aspect-ratio:1.15;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:16px;text-align:center;color:#1d2320}
-.tile svg{width:58px;height:58px}
-.tile b{font:800 15px/1.2 Raleway,sans-serif;text-transform:uppercase;letter-spacing:.08em}
-.tile span{font:italic 400 15.5px/1.4 Lato,sans-serif;max-width:24ch}
-.t1{background:#f7e3a1}.t2{background:#bcdcea}.t3{background:#f5c4bd}.t4{background:#c3e4d3}
 
 /* figures */
 figure{margin:1.8em 0}
@@ -98,7 +91,7 @@ main::after{content:"";display:block;height:clamp(40px,5vw,64px)}
   .split .txt{padding:0 20px;max-width:680px;margin:0 auto}
   .vs{grid-template-columns:minmax(0,1fr)}
 }
-@media(max-width:480px){.tiles{grid-template-columns:minmax(0,1fr)}.tile{aspect-ratio:auto;min-height:190px}footer{padding:12px 64px 12px 16px}}
+@media(max-width:480px){footer{padding:12px 64px 12px 16px}}
 .ray{animation:glow 3.4s ease-in-out infinite alternate}
 @keyframes glow{from{opacity:.55}to{opacity:.95}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.ray{animation:none}}
@@ -159,14 +152,7 @@ main::after{content:"";display:block;height:clamp(40px,5vw,64px)}
     <p>And she may be correct. But Horowitch&rsquo;s emphasis on literacy as the driver of modern democracy and prosperity is not the entire picture.</p>
 
     <h2>What the myth promises</h2>
-    <p>James Paul Gee outlines the overpromise of the literacy myth, explaining that literacy has erroneously been cited as the cause of:</p>
-    <div class="tiles">
-      <div class="tile t1"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M32 8a16 16 0 0 0-9 29v6h18v-6a16 16 0 0 0-9-29z"/><path d="M25 49h14M27 55h10"/></svg><b>Rational thought</b><span>&ldquo;logical, analytical, critical, and rational thinking&rdquo;</span></div>
-      <div class="tile t2"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 34h44v22H10z"/><path d="M22 34V10h16l6 6v18M26 22h12M26 28h8M22 45h20"/></svg><b>Democracy</b><span>&ldquo;political democracy and greater social equity&rdquo;</span></div>
-      <div class="tile t3"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M32 6l20 8v16c0 13-9 22-20 28-11-6-20-15-20-28V14z"/><path d="M23 32l6 6 12-13"/></svg><b>Less crime</b><span>&ldquo;a lower crime rate&rdquo;</span></div>
-      <div class="tile t4"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 56h48M14 56V42M26 56V34M38 56V26M50 56V16"/><path d="M12 32l14-12 10 6 16-16M44 10h8v8"/></svg><b>Prosperity</b><span>&ldquo;economic development, wealth, and productivity&rdquo;</span></div>
-    </div>
-    <p style="text-align:center;font-size:14.5px;color:var(--soft)">(Gee, <i>Social Linguistics</i> 47)</p>
+    <p>James Paul Gee outlines the overpromise of the literacy myth, explaining that literacy has erroneously been cited as the cause of &ldquo;logical, analytical, critical, and rational thinking,&rdquo; &ldquo;political democracy and greater social equity,&rdquo; &ldquo;a lower crime rate,&rdquo; and &ldquo;economic development, wealth, and productivity&rdquo; (Gee, <i>Social Linguistics</i> 47).</p>
     <p>Gee writes that there is actually very little historical evidence for these claims because the role of literacy is complex and inextricably intertwined with other societal factors (47). As an example, Gee cites Sweden in the eighteenth century, where there was almost universal literacy among both men and women.</p>
   </div>
 
