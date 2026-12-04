@@ -7,323 +7,266 @@
 <meta name="description" content="The Literacy Myth: a Key Word page for Key Words in Digital Literacies (ENC 6428).">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@500;700;800&family=Montserrat:wght@700&family=Open+Sans:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,300;0,400;0,700;1,300;1,400&family=Raleway:wght@300;800;900&display=swap" rel="stylesheet">
 <style>
-/* VOICE: academic and friendly, like the ENC 6428 Key Words site it belongs to.
-   IDEA: a Key Word page from that Canva site, set as a short illustrated essay.
-   PICTURE: an open book giving off the promises the myth makes for it.
-   COLOUR and TYPE: the site's white and #f7f3f3 bands, slate #4a5f79 box, pink #ffbcbc heading shadow; Hanken Grotesk, Montserrat caps, Open Sans.
-   LAYOUT: thin top bar, banner, section links, hero with picture, then alternating full-width bands to a black footer. */
+/* VOICE: a student Key Word page, like the Adobe Express pages the class site links to: calm, readable, image-led.
+   IDEA: an Adobe Express "Page": full-screen cover, one reading column, full-bleed image bands, splits and numbered figures.
+   PICTURE: a doodled cover of an open book sending up the myth's promises over watercolour blots, like the Hybridity cover.
+   COLOUR and TYPE: white column, ink #1d2320, link blue #2f7fae; dark theme borrows the "nightcap" page (#333, #e3e1df, #a6c1d1). Raleway 800/900 + Lato.
+   LAYOUT: cover stays put while the page slides over it; 680px column; bands break out full width; dark-grey footer bar. */
 :root{color-scheme:light dark;
-  --bg:light-dark(#ffffff,#16181b);--band:light-dark(#f7f3f3,#1f2226);--ink:light-dark(#231f20,#f1ecec);
-  --soft:light-dark(rgba(13,18,22,.7),rgba(241,236,236,.72));--line:light-dark(#e6e1e1,#33373c);
-  --slate:#4a5f79;--pink:#ffbcbc;--card:light-dark(#ffffff,#262a2f)}
+  --bg:light-dark(#ffffff,#333333);--ink:light-dark(#1d2320,#e3e1df);--soft:light-dark(#5b605d,#b9b6b2);
+  --link:light-dark(#2f7fae,#a6c1d1);--rule:light-dark(#d9d9d9,#555555);--tint:light-dark(#f4f5f5,#3b3b3b);
+  --slate:#3f5468}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:72px}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 clamp(17px,1.3vw,19px)/1.6 "Open Sans",system-ui,sans-serif;overflow-x:clip}
-a{color:inherit}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 clamp(17px,1.25vw,19px)/1.75 Lato,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+a{color:var(--link);text-underline-offset:3px}
+a:focus-visible,button:focus-visible{outline:3px solid #f2c94c;outline-offset:3px}
 img{max-width:100%;display:block}
-.wrap{max-width:1120px;margin:0 auto}
-.band{padding:clamp(40px,5vw,72px) max(5vw,16px)}
-.band.alt{background:var(--band)}
 h1,h2,h3{text-wrap:balance;margin:0}
-h2{font:700 clamp(36px,4.6vw,56px)/1.05 "Open Sans",sans-serif;text-align:center;margin-bottom:clamp(20px,3vw,36px)}
-.caps{font:700 clamp(18px,1.7vw,24px)/1.2 Montserrat,sans-serif;text-transform:uppercase;letter-spacing:.084em;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
-p{margin:0 0 1.1em;max-width:70ch}
-.prose{max-width:70ch;margin:0 auto}
-.prose p:last-child{margin-bottom:0}
+p{margin:0 0 1.35em}
 
-/* top bar, banner, section links */
-.top{display:flex;justify-content:flex-end;gap:28px;flex-wrap:wrap;padding:14px max(2vw,16px);border-bottom:1px solid var(--line);font:700 15px/1.3 system-ui,-apple-system,sans-serif}
-.top a{color:var(--soft);text-decoration:none}.top a:hover{color:var(--ink)}
-.banner{display:block;width:min(460px,90%);margin:26px auto 14px;padding:14px 18px;background:var(--slate);color:#fff;text-align:center;text-decoration:none;border:3px solid #231f20;box-shadow:6px 6px 0 var(--pink)}
-.banner small{display:block;font:700 12px/1.3 Montserrat,sans-serif;letter-spacing:.14em;text-transform:uppercase;opacity:.85}
-.banner span{font:800 clamp(24px,3.2vw,34px)/1.1 "Hanken Grotesk",sans-serif}
-.sections{display:flex;justify-content:center;flex-wrap:wrap;gap:8px clamp(18px,3.4vw,52px);padding:4px 16px 10px}
-.sections a{font:700 15px/1.3 Montserrat,sans-serif;text-transform:uppercase;letter-spacing:.084em;text-underline-offset:4px;text-decoration-thickness:2px;padding:6px 0}
-@media(min-width:900px){.sections{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid transparent}}
+/* cover: stays fixed while the page slides over it */
+.cover{position:sticky;top:0;height:100svh;min-height:520px;display:grid;place-items:center;overflow:hidden;z-index:0;background:#efe6d2}
+.cover svg.scene{position:absolute;inset:0;width:100%;height:100%}
+.titlebox{position:relative;margin:0 16px;padding:clamp(22px,3.4vw,40px) clamp(22px,4.6vw,64px);background:rgba(30,30,30,.62);border:1px solid rgba(255,255,255,.45);text-align:center;color:#fff;max-width:760px;backdrop-filter:blur(2px)}
+.titlebox h1{font:900 clamp(40px,7vw,84px)/1.02 Raleway,sans-serif;text-transform:uppercase;letter-spacing:.01em}
+.titlebox .by{display:block;margin-top:14px;font:300 clamp(15px,1.5vw,19px)/1.3 Raleway,sans-serif;letter-spacing:.12em;text-transform:uppercase}
+.cue{position:absolute;bottom:22px;left:50%;translate:-50% 0;color:#1d2320;font:700 13px/1 Lato,sans-serif;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;display:flex;flex-direction:column;align-items:center;gap:6px;padding:8px 12px}
+.cue::after{content:"";width:12px;height:12px;border:solid currentColor;border-width:0 2px 2px 0;rotate:45deg}
 
-/* hero */
-.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
-.hero h1{font:500 clamp(42px,5.6vw,66px)/1.05 "Hanken Grotesk",sans-serif;text-shadow:4px 4px 0 var(--pink);margin-bottom:26px}
-.hero h1 b{font-weight:800;display:block}
-.def{background:var(--slate);color:#fff;padding:clamp(18px,2.4vw,26px) clamp(18px,2.4vw,28px);font:500 clamp(19px,1.9vw,25px)/1.5 "Hanken Grotesk",sans-serif;letter-spacing:.01em;margin:0}
-.def em{font-weight:700}
-figure{margin:0}
-figcaption{font-size:14.5px;line-height:1.45;text-align:center;margin-top:8px;color:var(--soft)}
-.art{aspect-ratio:1;width:100%;height:auto;display:block}
+/* page body */
+main{position:relative;z-index:1;background:var(--bg);padding-top:clamp(48px,6vw,80px);box-shadow:0 -14px 30px rgba(0,0,0,.18)}
+.col{max-width:680px;margin:0 auto;padding:0 20px}
+.kw{font-size:.92em;line-height:1.6;margin-bottom:.6em}
+.kw b{font-weight:700}
+h2{font:800 clamp(26px,2.6vw,32px)/1.2 Raleway,sans-serif;margin:2.1em 0 .8em}
+.lead{border-left:4px solid var(--ink);padding:4px 0 4px 20px;margin:1.8em 0 2em;font:300 italic clamp(23px,2.4vw,30px)/1.4 Lato,sans-serif}
+.lead b{font-weight:400}
+blockquote{margin:1.6em 0;padding:2px 0 2px 20px;border-left:3px solid var(--rule);font-style:italic;color:var(--ink)}
+.statement{font:800 clamp(22px,2.3vw,28px)/1.4 Raleway,sans-serif;margin:1.8em 0;text-wrap:balance}
 
-/* card grids like the Key Words grid */
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:clamp(24px,3vw,40px);max-width:1120px;margin:0 auto}
-.kw{text-align:center}
-.kw .caps{display:inline-block;margin-bottom:14px}
-.kw svg{width:110px;height:110px;margin:0 auto 12px;display:block;color:var(--ink)}
-.kw q{display:block;font-style:italic;quotes:"\201C" "\201D";max-width:26ch;margin:0 auto}
-.src{text-align:center;color:var(--soft);font-size:15px;margin:26px auto 0;max-width:none}
-.cases{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
-.case{background:var(--card);border:2px solid var(--ink);padding:26px 24px;box-shadow:6px 6px 0 var(--pink)}
-.case svg{width:84px;height:84px;display:block;margin:0 auto 12px}
-.case .caps{display:block;text-align:center;margin-bottom:4px}
-.case .when{text-align:center;color:var(--soft);font-size:14.5px;margin:0 auto 14px}
-.case p{font-size:.95em}
-.case p:last-child{margin-bottom:0}
-blockquote{margin:0 0 1em;padding:0 0 0 16px;border-left:3px solid var(--slate);font-style:italic}
-.after{max-width:70ch;margin:clamp(28px,3vw,40px) auto 0}
+/* full-bleed "glideshow" band with a text card */
+.glide{position:relative;margin:clamp(40px,5vw,70px) 0;min-height:min(92svh,760px);display:grid;place-items:center;padding:clamp(48px,7vw,110px) 16px;overflow:hidden;color:#fff;background:var(--slate)}
+.glide svg{position:absolute;inset:0;width:100%;height:100%}
+.card{position:relative;max-width:680px;background:rgba(25,32,40,.72);padding:clamp(24px,3.5vw,44px);border:1px solid rgba(255,255,255,.35)}
+.card p{margin:0;font:300 clamp(21px,2.2vw,28px)/1.5 Lato,sans-serif}
+.card cite{display:block;margin-top:16px;font:700 15px/1.3 Lato,sans-serif;font-style:normal;letter-spacing:.06em;text-transform:uppercase;opacity:.9}
 
-/* dimensions */
-.dims{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:6px auto 28px;padding:0;list-style:none}
-.dims li{background:var(--slate);color:#fff;padding:8px 16px;font:700 14px/1.2 Montserrat,sans-serif;text-transform:uppercase;letter-spacing:.08em}
-.figure{max-width:900px;margin:clamp(28px,3vw,40px) auto 0}
-.figure img{width:100%;height:auto;border:2px solid var(--ink);background:#fff}
+/* split: picture bleeds to one edge, text beside it */
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:clamp(24px,4vw,64px);margin:clamp(40px,5vw,70px) 0}
+.split .pic{background:var(--tint);min-height:100%;display:grid;place-items:center;padding:clamp(20px,3vw,40px)}
+.split .pic svg{width:100%;max-width:440px;height:auto;display:block;margin:0 auto}
+.split .txt{max-width:560px;padding-right:20px}
 
-/* digital divide */
-.vs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,2.4vw,28px);max-width:980px;margin:clamp(24px,3vw,36px) auto}
-.vs>div{background:var(--card);border:2px solid var(--ink);padding:22px 22px 20px}
-.vs .prem{background:var(--slate);color:#fff;border-color:var(--slate);box-shadow:6px 6px 0 var(--pink)}
-.vs h3{font:700 clamp(17px,1.5vw,20px)/1.2 Montserrat,sans-serif;text-transform:uppercase;letter-spacing:.08em;margin-bottom:10px}
-.vs ul{margin:0;padding-left:1.1em}.vs li{margin-bottom:4px}
-.pull{max-width:900px;margin:clamp(28px,3vw,40px) auto;background:var(--slate);color:#fff;padding:clamp(22px,3vw,34px);border:none;font:500 clamp(19px,1.8vw,24px)/1.5 "Hanken Grotesk",sans-serif;font-style:normal}
-.pull cite{display:block;margin-top:12px;font:700 14px/1.3 Montserrat,sans-serif;letter-spacing:.08em;text-transform:uppercase;font-style:normal}
+/* photo-grid of the four promises */
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:1.6em 0 .6em}
+.tile{aspect-ratio:1.15;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:16px;text-align:center;color:#1d2320}
+.tile svg{width:58px;height:58px}
+.tile b{font:800 15px/1.2 Raleway,sans-serif;text-transform:uppercase;letter-spacing:.08em}
+.tile span{font:italic 400 15.5px/1.4 Lato,sans-serif;max-width:24ch}
+.t1{background:#f7e3a1}.t2{background:#bcdcea}.t3{background:#f5c4bd}.t4{background:#c3e4d3}
 
-/* related + works cited */
-.rel a{text-decoration:none;display:block;padding:8px;text-align:center}
-.rel a:hover .caps,.rel a:focus-visible .caps{color:var(--slate)}
-.rel p{font-size:15.5px;max-width:30ch;margin:0 auto;color:var(--soft)}
-.cited{list-style:none;padding:0;margin:0 auto;max-width:70ch}
-.cited li{padding-left:2.2em;text-indent:-2.2em;margin-bottom:1em;overflow-wrap:anywhere}
-a:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
-footer{background:#000;color:#fff;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px 24px;padding:14px max(2vw,16px);font:600 13px/1.4 system-ui,-apple-system,sans-serif}
+/* figures */
+figure{margin:1.8em 0}
+figure.wide{max-width:980px;margin:clamp(36px,4vw,56px) auto;padding:0 20px}
+figure img{width:100%;height:auto;background:#fff}
+figcaption{font-size:14.5px;line-height:1.5;text-align:center;margin-top:10px;color:var(--soft)}
+figcaption b{color:var(--ink)}
+.pic figcaption{color:#5b605d}.pic figcaption b{color:#1d2320}
+
+/* premium vs non-premium */
+.vs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:1.6em 0}
+.vs div{padding:20px 22px;background:var(--tint)}
+.vs .prem{background:var(--slate);color:#fff}
+.vs h3{font:800 16px/1.3 Raleway,sans-serif;text-transform:uppercase;letter-spacing:.08em;margin-bottom:8px}
+.vs ul{margin:0;padding-left:1.1em;font-size:.95em;line-height:1.6}
+
+/* references */
+.refs h2{text-align:center;font:400 clamp(26px,2.6vw,32px)/1.2 Lato,sans-serif}
+.refs p{padding-left:2.2em;text-indent:-2.2em;font-size:.92em;line-height:1.65;overflow-wrap:anywhere}
+hr{border:0;border-top:1px solid var(--rule);margin:clamp(48px,6vw,80px) auto 0;max-width:640px}
+footer{position:relative;z-index:1;background:#444;color:#fff;display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:6px 18px;padding:12px 64px;font:400 13px/1.4 Lato,sans-serif;min-height:52px}
 footer a{color:#fff;text-decoration:none}footer a:hover{text-decoration:underline}
+footer .up{position:absolute;right:14px;top:50%;translate:0 -50%;width:44px;height:44px;border-radius:50%;background:#fff;color:#444;display:grid;place-items:center;font:700 18px/1 Lato,sans-serif;border:1px solid #ccc}
+main::after{content:"";display:block;height:clamp(40px,5vw,64px)}
 
-@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}.vs{grid-template-columns:minmax(0,1fr)}.top{justify-content:center}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.ray{animation:none!important}}
-.ray{animation:glow 3.2s ease-in-out infinite alternate}
-@keyframes glow{from{opacity:.55}to{opacity:1}}
+@media(max-width:760px){
+  .split{grid-template-columns:minmax(0,1fr)}
+  .split .txt{padding:0 20px;max-width:680px;margin:0 auto}
+  .vs{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:480px){.tiles{grid-template-columns:minmax(0,1fr)}.tile{aspect-ratio:auto;min-height:190px}footer{padding:12px 64px 12px 16px}}
+.ray{animation:glow 3.4s ease-in-out infinite alternate}
+@keyframes glow{from{opacity:.55}to{opacity:.95}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.ray{animation:none}}
 </style>
 </head>
 <body>
 
-<nav class="top" aria-label="Site">
-  <a href="https://enc6428-keywords.my.canva.site/#home">Home</a>
-  <a href="https://enc6428-keywords.my.canva.site/#about">About</a>
-  <a href="https://enc6428-keywords.my.canva.site/#key-words">Key Words</a>
-</nav>
-
-<header>
-  <a class="banner" href="https://enc6428-keywords.my.canva.site/#key-words">
-    <small>Key Words in Digital Literacies</small>
-    <span>The Literacy Myth</span>
-  </a>
-  <nav class="sections" aria-label="On this page">
-    <a href="#definition">Definition</a>
-    <a href="#crisis">The Crisis</a>
-    <a href="#evidence">Evidence</a>
-    <a href="#dimensions">Dimensions</a>
-    <a href="#digital-divide">Digital Divide</a>
-    <a href="#works-cited">Works Cited</a>
-  </nav>
+<header class="cover" id="top">
+  <svg class="scene" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs>
+      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6eedc"/><stop offset=".55" stop-color="#e3e4d6"/><stop offset="1" stop-color="#8fbcc0"/></linearGradient>
+      <filter id="soft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="16"/></filter>
+      <filter id="blot" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="3" seed="4"/><feDisplacementMap in="SourceGraphic" scale="38"/><feGaussianBlur stdDeviation="2"/></filter>
+    </defs>
+    <rect width="1600" height="1000" fill="url(#sky)"/>
+    <g filter="url(#soft)" fill="#fffbe9" opacity=".75"><circle cx="190" cy="760" r="46"/><circle cx="210" cy="880" r="40"/><circle cx="1380" cy="800" r="44"/><circle cx="1290" cy="900" r="34"/><circle cx="1500" cy="640" r="30"/><circle cx="90" cy="600" r="26"/></g>
+    <g filter="url(#soft)" fill="#2f6f86" opacity=".35"><circle cx="600" cy="980" r="70"/><circle cx="1000" cy="990" r="80"/><circle cx="1500" cy="980" r="60"/><circle cx="80" cy="990" r="70"/></g>
+    <g filter="url(#blot)" opacity=".55">
+      <ellipse cx="330" cy="250" rx="140" ry="85" fill="#f2c94c"/>
+      <ellipse cx="640" cy="150" rx="120" ry="78" fill="#6fb1d6"/>
+      <ellipse cx="980" cy="160" rx="125" ry="78" fill="#7fc8a9"/>
+      <ellipse cx="1280" cy="270" rx="140" ry="85" fill="#f28b82"/>
+    </g>
+    <g class="ray" fill="#fff7d6" opacity=".8">
+      <polygon points="770,700 830,700 380,300 330,340"/>
+      <polygon points="775,700 825,700 670,210 610,220"/>
+      <polygon points="775,700 825,700 990,220 930,210"/>
+      <polygon points="770,700 830,700 1270,340 1220,300"/>
+    </g>
+    <g fill="none" stroke="#151515" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M330 190c-46 0-74 52-46 92 10 14 14 24 14 38h64c0-14 4-24 14-38 28-40 0-92-46-92z"/><path d="M306 344h50M312 366h38"/>
+      <path d="M590 160h100v58H590z"/><path d="M612 160v-62h44l14 14v48M626 190h36"/><path d="M574 218h132"/>
+      <circle cx="960" cy="160" r="58"/><path d="M978 132c-6-10-36-12-38 4s38 14 38 30-34 16-40 4M960 112v96"/>
+      <path d="M1280 200v120M1230 320h100M1210 220h140M1210 220l-30 62h60zM1350 220l-30 62h60z"/>
+    </g>
+    <ellipse cx="800" cy="905" rx="360" ry="30" fill="#1d2320" opacity=".28"/>
+    <path d="M440 720q180-60 360 12v170q-180-70-360-12z" fill="#fbf8f1" stroke="#151515" stroke-width="7" stroke-linejoin="round"/>
+    <path d="M1160 720q-180-60-360 12v170q180-70 360-12z" fill="#ffffff" stroke="#151515" stroke-width="7" stroke-linejoin="round"/>
+    <g stroke="#3f5468" stroke-width="6" stroke-linecap="round" opacity=".5"><path d="M490 750q130-30 270 8M490 790q130-30 270 8M490 830q130-30 270 8M490 868q80-18 170 2"/><path d="M840 758q140-38 270-8M840 798q140-38 270-8M840 838q140-38 270-8M940 872q80-20 170-2"/></g>
+    <path d="M420 728v182q190-64 380 6q190-70 380-6V728" fill="none" stroke="#151515" stroke-width="7" stroke-linejoin="round"/>
+    <path d="M800 732v186" stroke="#151515" stroke-width="7"/>
+  </svg>
+  <div class="titlebox">
+    <h1>The Literacy Myth</h1>
+    <span class="by">By EW</span>
+  </div>
+  <a class="cue" href="#start">Read</a>
 </header>
 
-<main>
-<!-- HERO -->
-<section class="band" id="definition">
-  <div class="wrap hero">
-    <div>
-      <h1>What is the <b>Literacy Myth?</b></h1>
-      <p class="def">The <em>literacy myth</em> is the belief that reading and writing ability alone, regardless of surrounding social situatedness, makes individuals economically prosperous and societies modern, ethical, and just.</p>
-    </div>
-    <figure>
-      <svg class="art" viewBox="0 0 500 500" role="img" aria-labelledby="artT">
-        <title id="artT">An open book sends glowing rays up to four floating badges: a light bulb, a ballot box, a coin and a set of scales, the promises the literacy myth makes for reading and writing. The badges are drawn in dashed outlines, as if not quite real.</title>
-        <rect width="500" height="500" fill="#4a5f79"/>
-        <g fill="#ffffff" opacity=".08"><circle cx="70" cy="80" r="3"/><circle cx="430" cy="60" r="3"/><circle cx="250" cy="40" r="2.5"/><circle cx="460" cy="250" r="3"/><circle cx="40" cy="270" r="2.5"/><circle cx="160" cy="210" r="2"/><circle cx="350" cy="205" r="2"/></g>
-        <!-- rays -->
-        <g class="ray" fill="#ffbcbc" opacity=".85">
-          <polygon points="236,330 264,330 140,138 104,150"/>
-          <polygon points="240,330 260,330 214,104 186,104"/>
-          <polygon points="240,330 260,330 314,104 286,104"/>
-          <polygon points="236,330 264,330 396,150 360,138"/>
-        </g>
-        <!-- badges -->
-        <g stroke="#231f20" stroke-width="3" fill="#ffffff">
-          <circle cx="122" cy="132" r="44"/><circle cx="200" cy="80" r="44"/><circle cx="300" cy="80" r="44"/><circle cx="378" cy="132" r="44"/>
-        </g>
-        <g fill="none" stroke="#4a5f79" stroke-width="2" stroke-dasharray="5 5">
-          <circle cx="122" cy="132" r="52"/><circle cx="200" cy="80" r="52"/><circle cx="300" cy="80" r="52"/><circle cx="378" cy="132" r="52"/>
-        </g>
-        <g fill="none" stroke="#231f20" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
-          <!-- bulb -->
-          <path d="M122 106a17 17 0 0 0-10 31v7h20v-7a17 17 0 0 0-10-31z"/><path d="M114 151h16M116 157h12"/>
-          <!-- ballot -->
-          <path d="M180 82h40v22h-40z"/><path d="M193 82v-24h16l6 6v18"/><path d="M193 94h14"/>
-          <!-- coin -->
-          <circle cx="300" cy="80" r="20"/><path d="M306 71c-2-3-11-4-12 1s12 5 12 11-11 5-13 1M300 64v32"/>
-          <!-- scales -->
-          <path d="M378 108v46M362 154h32M358 118h40M358 118l-10 20h20zM398 118l-10 20h20z"/>
-        </g>
-        <!-- book: base shadow, pages, light edge -->
-        <ellipse cx="250" cy="430" rx="170" ry="16" fill="#231f20" opacity=".35"/>
-        <path d="M80 340q85-28 170 6v88q-85-34-170-6z" fill="#f7f3f3" stroke="#231f20" stroke-width="3.5" stroke-linejoin="round"/>
-        <path d="M420 340q-85-28-170 6v88q85-34 170-6z" fill="#ffffff" stroke="#231f20" stroke-width="3.5" stroke-linejoin="round"/>
-        <g stroke="#4a5f79" stroke-width="3" stroke-linecap="round" opacity=".55">
-          <path d="M104 352q60-14 124 4M104 370q60-14 124 4M104 388q60-14 124 4M104 406q40-9 80 0"/>
-          <path d="M272 356q64-18 124-4M272 374q64-18 124-4M272 392q64-18 124-4M316 410q40-9 80 0"/>
-        </g>
-        <path d="M70 344v94q90-32 180 4q90-36 180-4v-94" fill="none" stroke="#231f20" stroke-width="3.5" stroke-linejoin="round"/>
-        <path d="M250 346v96" stroke="#231f20" stroke-width="3.5"/>
-      </svg>
-      <figcaption>The literacy myth credits reading and writing alone with clear thinking, democracy, wealth and justice. Illustration made for this page.</figcaption>
-    </figure>
-  </div>
-</section>
+<main id="start">
+  <div class="col">
+    <p class="kw"><b>Keywords:</b> literacy myth, literacy crisis, digital divide, premium digital literacy, dimensions of literacy</p>
+    <p class="kw"><b>Related keywords:</b> <a href="https://new.express.adobe.com/webpage/xsVdXqU2ato5N">premium digital literacy</a>, <a href="https://new.express.adobe.com/webpage/KE0RtZvhaILo5">discourse</a>, <a href="https://new.express.adobe.com/webpage/NjIJBSVC7loF6">the Matthew effect</a>, <a href="https://new.express.adobe.com/webpage/5YiR4Dotqz17W">multiliteracy</a></p>
 
-<!-- CRISIS -->
-<section class="band alt" id="crisis">
-  <h2>A New Literacy Crisis?</h2>
-  <div class="prose">
+    <p class="lead">The <b>literacy myth</b> is the belief that reading and writing ability alone, regardless of surrounding social situatedness, makes individuals economically prosperous and societies modern, ethical, and just.</p>
+
+    <h2>A new literacy crisis?</h2>
     <p>In a July 2026 essay in <i>The Atlantic</i>, Rose Horowitch sounded the alarm on a new literacy crisis in America. Horowitch cited statistics on the decline of basic reading skills among fourth- and eighth-graders, adding that in a 2024 test of high school seniors, only 35% were proficient at &ldquo;analyzing complex fictional themes and evaluating the effectiveness of an author&rsquo;s argument.&rdquo; Horowitch&rsquo;s concern is that a decline in literacy will mean a decline in logical and abstract thinking, which will have ripple effects throughout politics, science, the arts, and more.</p>
     <p>And she may be correct. But Horowitch&rsquo;s emphasis on literacy as the driver of modern democracy and prosperity is not the entire picture.</p>
-  </div>
-</section>
 
-<!-- PROMISES -->
-<section class="band" id="promises">
-  <h2>What the Myth Promises</h2>
-  <div class="prose"><p>James Paul Gee outlines the overpromise of the literacy myth, explaining that literacy has erroneously been cited as the cause of:</p></div>
-  <div class="grid" style="margin-top:28px">
-    <div class="kw">
-      <span class="caps">Rational Thought</span>
-      <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M32 8a16 16 0 0 0-9 29v6h18v-6a16 16 0 0 0-9-29z"/><path d="M25 49h14M27 55h10M32 43V30l-5-5M32 30l5-5"/></svg>
-      <q>logical, analytical, critical, and rational thinking</q>
+    <h2>What the myth promises</h2>
+    <p>James Paul Gee outlines the overpromise of the literacy myth, explaining that literacy has erroneously been cited as the cause of:</p>
+    <div class="tiles">
+      <div class="tile t1"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M32 8a16 16 0 0 0-9 29v6h18v-6a16 16 0 0 0-9-29z"/><path d="M25 49h14M27 55h10"/></svg><b>Rational thought</b><span>&ldquo;logical, analytical, critical, and rational thinking&rdquo;</span></div>
+      <div class="tile t2"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 34h44v22H10z"/><path d="M22 34V10h16l6 6v18M26 22h12M26 28h8M22 45h20"/></svg><b>Democracy</b><span>&ldquo;political democracy and greater social equity&rdquo;</span></div>
+      <div class="tile t3"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M32 6l20 8v16c0 13-9 22-20 28-11-6-20-15-20-28V14z"/><path d="M23 32l6 6 12-13"/></svg><b>Less crime</b><span>&ldquo;a lower crime rate&rdquo;</span></div>
+      <div class="tile t4"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 56h48M14 56V42M26 56V34M38 56V26M50 56V16"/><path d="M12 32l14-12 10 6 16-16M44 10h8v8"/></svg><b>Prosperity</b><span>&ldquo;economic development, wealth, and productivity&rdquo;</span></div>
     </div>
-    <div class="kw">
-      <span class="caps">Democracy</span>
-      <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 34h44v22H10z"/><path d="M22 34V10h16l6 6v18M26 22h12M26 28h8M22 45h20"/></svg>
-      <q>political democracy and greater social equity</q>
-    </div>
-    <div class="kw">
-      <span class="caps">Less Crime</span>
-      <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M32 6l20 8v16c0 13-9 22-20 28-11-6-20-15-20-28V14z"/><path d="M23 32l6 6 12-13"/></svg>
-      <q>a lower crime rate</q>
-    </div>
-    <div class="kw">
-      <span class="caps">Prosperity</span>
-      <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 56h48M14 56V42M26 56V34M38 56V26M50 56V16"/><path d="M12 32l14-12 10 6 16-16M44 10h8v8"/></svg>
-      <q>economic development, wealth, and productivity</q>
-    </div>
+    <p style="text-align:center;font-size:14.5px;color:var(--soft)">(Gee, <i>Social Linguistics</i> 47)</p>
+    <p>Gee writes that there is actually very little historical evidence for these claims because the role of literacy is complex and inextricably intertwined with other societal factors (47). As an example, Gee cites Sweden in the eighteenth century, where there was almost universal literacy among both men and women.</p>
   </div>
-  <p class="src">Gee, <i>Social Linguistics</i> 47</p>
-  <div class="after"><p>Gee writes that there is actually very little historical evidence for these claims because the role of literacy is complex and inextricably intertwined with other societal factors (47).</p></div>
-</section>
 
-<!-- EVIDENCE -->
-<section class="band alt" id="evidence">
-  <h2>What the Evidence Shows</h2>
-  <div class="grid cases">
-    <article class="case">
-      <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M32 4v10M27 9h10M20 28l12-14 12 14M22 26v32h20V26M10 58V38l12-8M54 58V38l-12-8M6 58h52"/><path d="M28 58V46a4 4 0 0 1 8 0v12"/></svg>
-      <span class="caps">Sweden</span>
-      <p class="when">Eighteenth century</p>
-      <p>Gee cites Sweden in the eighteenth century, where there was almost universal literacy among both men and women.</p>
-      <blockquote>&ldquo;By the tenets of the literacy myth, Sweden should have been an international example of modernization, social equality, economic development, and cognitive growth. In fact it was no such thing&rdquo; (53).</blockquote>
-      <p>Literacy in Sweden functioned as a means to promote and reinforce religion, not as a route to critical thinking and reasoning skills. Swedish literacy enabled the Church to reinforce its own social mores and political ideologies, stifling critical awareness rather than promoting it (54-55). With this example, Gee refutes Horowitch&rsquo;s assertion that &ldquo;[p]rint cultures value lengthy, organized arguments.&rdquo;</p>
-    </article>
-    <article class="case">
-      <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 8h32a6 6 0 0 1 6 6v36a6 6 0 0 1-6 6H18a6 6 0 0 1-6-6V12"/><path d="M12 12a4 4 0 0 1 4-4M20 20h6M32 20h12M20 30h12M38 30h6M20 40h4M30 40h14"/><circle cx="23" cy="48" r="0.5"/></svg>
-      <span class="caps">The Vai of Liberia</span>
-      <p class="when">Scribner and Cole</p>
-      <p>Psychologists Scribner and Cole&rsquo;s study of the Vai in Liberia (Gee 55) debunked the commonly held assumption that literacy led to higher-order cognitive abilities.</p>
-      <blockquote>&ldquo;In the Scribner and Cole study, literacy in and of itself led to no grandiose cognitive abilities, and formal schooling ultimately led to rather specific abilities that are rather useless without institutions which reward &lsquo;expository talk in contrived situations&rsquo; (such as schools, courts, bureaucracies)&rdquo; (55-56).</blockquote>
-    </article>
-    <article class="case">
-      <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M32 60V38L16 14M32 38l16-24"/><path d="M16 14h9M16 14v9M48 14h-9M48 14v9"/><circle cx="32" cy="38" r="3"/></svg>
-      <span class="caps">U.S. Tracking</span>
-      <p class="when">Jeannie Oakes</p>
-      <p>Gee offers a U.S.-based study from Jeannie Oakes as further support for this disconnect:</p>
-      <blockquote>&ldquo;a student&rsquo;s race, class, or family-based access to knowledge about college and career routes had more to do with what track the student ended up in than did inherent intelligence or actual potential&rdquo; (56).</blockquote>
-    </article>
-  </div>
-  <div class="after"><p>According to Gee, education&rsquo;s real purpose is to solidify and maintain the existing social hierarchy, rather than produce socioeconomic mobility.</p></div>
-</section>
+  <section class="glide" aria-label="Quotation from Gee">
+    <svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <defs><linearGradient id="dusk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2c3e50"/><stop offset=".7" stop-color="#4a6378"/><stop offset="1" stop-color="#7d93a0"/></linearGradient></defs>
+      <rect width="1600" height="900" fill="url(#dusk)"/>
+      <g fill="#fff" opacity=".5"><circle cx="160" cy="120" r="2"/><circle cx="420" cy="80" r="1.6"/><circle cx="1220" cy="110" r="2"/><circle cx="1460" cy="200" r="1.6"/><circle cx="980" cy="60" r="1.4"/><circle cx="640" cy="150" r="1.4"/></g>
+      <g fill="#1b2733">
+        <path d="M0 900V740l60-40 60 40v-20l70-46 70 46v180z"/>
+        <path d="M1240 900V720l70-50 70 50v-10l60-40 60 40v20l100-60V900z"/>
+        <path d="M640 900V560l160-120 160 120v340z"/>
+        <path d="M770 440V250l30-60 30 60v190z"/>
+        <path d="M797 120h6v60h-6zM784 140h32v6h-32z"/>
+        <path d="M260 900V770l80-60 80 60v130zM1060 900V780l70-50 70 50v120z"/>
+      </g>
+      <g fill="#f7e3a1" opacity=".8"><rect x="780" y="600" width="40" height="70" rx="20"/><rect x="700" y="640" width="24" height="40" rx="12"/><rect x="876" y="640" width="24" height="40" rx="12"/><rect x="330" y="800" width="20" height="26"/><rect x="1120" y="810" width="20" height="26"/></g>
+    </svg>
+    <div class="card">
+      <p>&ldquo;By the tenets of the literacy myth, Sweden should have been an international example of modernization, social equality, economic development, and cognitive growth. In fact it was no such thing.&rdquo;</p>
+      <cite>James Paul Gee, Social Linguistics and Literacies 53</cite>
+    </div>
+  </section>
 
-<!-- DIMENSIONS -->
-<section class="band" id="dimensions">
-  <h2>Literacy Is Multidimensional</h2>
-  <ul class="dims" aria-label="Kucer's dimensions of literacy"><li>Linguistic</li><li>Cognitive</li><li>Sociocultural</li><li>Developmental</li></ul>
-  <div class="prose">
-    <p>Stephen Kucer expands on Gee&rsquo;s ideas, fleshing out the notion that a more holistic and realistic view of literacy considers a much broader framework of influencing factors. Kucer insists that literacy is &ldquo;dynamic and multidimensional&rdquo; (4), with layers of linguistic, cognitive, sociocultural, and developmental dimensions working together to lend breadth and depth to earlier conceptions of literacy. Horowitch briefly acknowledges the other dimensions of literacy that Kucer talks about, but still holds firm to her belief in the primacy of the linguistic dimension.</p>
+  <div class="col">
+    <h2 style="margin-top:0">What the evidence shows</h2>
+    <p>Gee explains that literacy in Sweden functioned as a means to promote and reinforce religion, not as a route to critical thinking and reasoning skills. Swedish literacy enabled the Church to reinforce its own social mores and political ideologies, stifling critical awareness rather than promoting it (54-55). With his Sweden example, Gee refutes Horowitch&rsquo;s assertion that &ldquo;[p]rint cultures value lengthy, organized arguments.&rdquo;</p>
+    <p>Gee also discusses the work of psychologists Scribner and Cole and their study of the Vai in Liberia (55). Scribner and Cole&rsquo;s study debunked the commonly held assumption that literacy led to higher-order cognitive abilities.</p>
+    <blockquote>&ldquo;In the Scribner and Cole study, literacy in and of itself led to no grandiose cognitive abilities, and formal schooling ultimately led to rather specific abilities that are rather useless without institutions which reward &lsquo;expository talk in contrived situations&rsquo; (such as schools, courts, bureaucracies)&rdquo; (55-56).</blockquote>
+    <p>Gee offers a U.S.-based study from Jeannie Oakes as further support for this disconnect: &ldquo;a student&rsquo;s race, class, or family-based access to knowledge about college and career routes had more to do with what track the student ended up in than did inherent intelligence or actual potential&rdquo; (56).</p>
+    <p class="statement">According to Gee, education&rsquo;s real purpose is to solidify and maintain the existing social hierarchy, rather than produce socioeconomic mobility.</p>
   </div>
-  <figure class="figure">
+
+  <section class="split" aria-labelledby="dimH">
+    <div class="pic">
+      <figure style="margin:0">
+        <svg viewBox="0 0 400 400" role="img" aria-labelledby="vennT">
+          <title id="vennT">Four overlapping circles labelled linguistic, cognitive, sociocultural and developmental, with literacy where all four meet.</title>
+          <g style="mix-blend-mode:multiply" opacity=".55">
+            <circle cx="150" cy="150" r="112" fill="#f2c94c"/><circle cx="250" cy="150" r="112" fill="#6fb1d6"/>
+            <circle cx="150" cy="250" r="112" fill="#f28b82"/><circle cx="250" cy="250" r="112" fill="#7fc8a9"/>
+          </g>
+          <g fill="none" stroke="#1d2320" stroke-width="2"><circle cx="150" cy="150" r="112"/><circle cx="250" cy="150" r="112"/><circle cx="150" cy="250" r="112"/><circle cx="250" cy="250" r="112"/></g>
+          <g font-family="Raleway,sans-serif" font-weight="800" font-size="12" fill="#1d2320" text-anchor="middle" letter-spacing=".6">
+            <text x="100" y="114">LINGUISTIC</text><text x="300" y="114">COGNITIVE</text>
+            <text x="100" y="292">SOCIO-</text><text x="100" y="308">CULTURAL</text><text x="300" y="292">DEVELOP-</text><text x="300" y="308">MENTAL</text>
+          </g>
+          <rect x="150" y="186" width="100" height="28" rx="14" fill="#ffffff" stroke="#1d2320" stroke-width="2"/>
+          <text x="200" y="205" font-family="Raleway,sans-serif" font-weight="900" font-size="14" fill="#1d2320" text-anchor="middle" letter-spacing="1">LITERACY</text>
+        </svg>
+        <figcaption><b>Figure 1.</b> Kucer&rsquo;s four dimensions of literacy work together.</figcaption>
+      </figure>
+    </div>
+    <div class="txt">
+      <h2 id="dimH" style="margin-top:0">Literacy is multidimensional</h2>
+      <p>Stephen Kucer expands on Gee&rsquo;s ideas, fleshing out the notion that a more holistic and realistic view of literacy considers a much broader framework of influencing factors. Kucer insists that literacy is &ldquo;dynamic and multidimensional&rdquo; (4), with layers of linguistic, cognitive, sociocultural, and developmental dimensions working together to lend breadth and depth to earlier conceptions of literacy.</p>
+      <p style="margin-bottom:0">Horowitch briefly acknowledges the other dimensions of literacy that Kucer talks about, but still holds firm to her belief in the primacy of the linguistic dimension.</p>
+    </div>
+  </section>
+
+  <figure class="wide">
     <img src="images/myth-vs-evidence.png" width="1344" height="812" alt="Chart titled 'The literacy myth promises more than the evidence delivers.' Four promises on the left each point to evidence on the right. Logical, abstract thinking (Luria's peasants, via Horowitch) leads to 'Not from literacy alone': Vai literacy learned outside school brought no such gain (Scribner and Cole; Gee 55-56). Economic development and wealth (Gee, Social Linguistics 47) leads to 'Sweden: literate but poor': near-universal reading amid widespread poverty, no economic takeoff (Gee 53). Equality, democracy, morality (Gee, Kucer) leads to 'Literacy taught conformity': Swedish reading served church and state, not dissent or critique (Gee 54-55). Equal rewards for every reader leads to 'Two grades, unequal returns': 20% of adults read 80% of books (Horowitch); Matthew Effect (Gee, 'Old and the New' 419-20).">
-    <figcaption><i>Image generated using Claude Opus 5.5 from a table created by me.</i></figcaption>
+    <figcaption><b>Figure 2.</b> The literacy myth promises more than the evidence delivers. <i>Image generated using Claude Opus 5.5 from a table created by me.</i></figcaption>
   </figure>
-</section>
 
-<!-- DIGITAL DIVIDE -->
-<section class="band alt" id="digital-divide">
-  <h2>From Literacy Myth to Digital Divide</h2>
-  <div class="prose">
+  <div class="col">
+    <h2>From literacy myth to digital divide</h2>
     <p>The literacy myth and its effects stands to do damage as it is carried forward into digital literacy spaces. The literacy myth is reworked into the &ldquo;digital divide,&rdquo; another oversimplified explanation for differences in prosperity. Per Gee, there are further stratifications beyond literate and non-literate: there are degrees of literacy as well, and merely being able to read (traditional literacy) does not guarantee prosperity, just as an ability to use the internet (a foundational type of digital literacy) does not guarantee prosperity either.</p>
-  </div>
-  <div class="vs">
-    <div>
-      <h3>Non-premium literacy</h3>
-      <ul><li>Reading and writing</li><li>Basic technological skills</li><li>Access to the internet</li></ul>
+    <p>Gee characterizes this distinction as <a href="https://new.express.adobe.com/webpage/xsVdXqU2ato5N">premium</a> vs. non-premium digital literacy, in which premium literacy leads to greater economic success and job satisfaction (Gee, &ldquo;Old and the New&rdquo; 418-20).</p>
+    <div class="vs">
+      <div><h3>Non-premium</h3><ul><li>Reading and writing</li><li>Basic technological skills</li></ul></div>
+      <div class="prem"><h3>Premium</h3><ul><li>Additional social factors</li><li>Family background</li><li>Networking opportunities</li></ul></div>
     </div>
-    <div class="prem">
-      <h3>Premium literacy</h3>
-      <ul><li>All of the above, plus</li><li>Family background</li><li>Networking opportunities</li><li>Greater economic success and job satisfaction</li></ul>
-    </div>
-  </div>
-  <div class="prose">
-    <p>Gee characterizes this distinction as premium vs. non-premium digital literacy, in which premium literacy leads to greater economic success and job satisfaction (Gee, &ldquo;Old and the New&rdquo; 418-20). Non-premium literacy encompasses reading and writing, or basic technological skills; premium literacy comes from additional social factors like family background and networking opportunities. In other words, technological skills alone are not enough to overcome the digital divide to raise everyone into economic prosperity. Societal factors still matter.</p>
-    <p>Safiya Noble agrees:</p>
-  </div>
-  <blockquote class="pull">&ldquo;[C]losing the digital divide through ubiquitous access, training, and the provisioning of hardware and software does not address the core criticisms of the digital technology have and have-not culture in the U.S.; but much like the provisioning of other technological goods such as the telephone, it has not altered the landscape of power relations by race and gender.&rdquo;<cite>Safiya Umoja Noble, <i>Algorithms of Oppression</i> 161</cite></blockquote>
-  <div class="prose">
+    <p>Non-premium literacy encompasses reading and writing, or basic technological skills; premium literacy comes from additional social factors like family background and networking opportunities. In other words, technological skills alone are not enough to overcome the digital divide to raise everyone into economic prosperity.</p>
+    <p class="statement">Societal factors still matter.</p>
+    <p>Safiya Noble agrees, writing,</p>
+    <blockquote>&ldquo;[c]losing the digital divide through ubiquitous access, training, and the provisioning of hardware and software does not address the core criticisms of the digital technology have and have-not culture in the U.S.; but much like the provisioning of other technological goods such as the telephone, it has not altered the landscape of power relations by race and gender&rdquo; (161).</blockquote>
     <p>The implication is that digital literacy, like traditional literacy, is not sufficiently explained or supported by a single dimension like coding ability or web access. The literacy myth pertains to digital literacy as well: to fully understand literacy&rsquo;s impact on the individual and on society as a whole, a range of considerations need to be taken into account.</p>
-  </div>
-</section>
 
-<!-- RELATED -->
-<section class="band" id="related">
-  <h2>Related Key Words</h2>
-  <div class="grid rel">
-    <a href="https://new.express.adobe.com/webpage/xsVdXqU2ato5N">
-      <span class="caps">Premium Digital Literacy</span>
-      <div class="kw"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="margin-top:14px"><circle cx="32" cy="24" r="16"/><path d="M32 16l2.6 5.4 5.9.8-4.3 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8-4.3-4.1 5.9-.8z"/><path d="M22 36l-6 20 8-4 4 8 4-16M42 36l6 20-8-4-4 8-4-16"/></svg></div>
-      <p>Gee&rsquo;s split between premium and non-premium literacies.</p>
-    </a>
-    <a href="https://new.express.adobe.com/webpage/KE0RtZvhaILo5">
-      <span class="caps">Discourse</span>
-      <div class="kw"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="margin-top:14px"><path d="M8 8h26v16H18l-6 5v-5H8zM30 16h26v16h-4v5l-6-5H30z"/><circle cx="18" cy="40" r="5"/><circle cx="46" cy="44" r="5"/><path d="M8 58a10 10 0 0 1 20 0M36 60a10 10 0 0 1 20 0"/></svg></div>
-      <p>Literacy as part of the social ways of being that Gee calls Discourses.</p>
-    </a>
-    <a href="https://new.express.adobe.com/webpage/NjIJBSVC7loF6">
-      <span class="caps">The Matthew Effect</span>
-      <div class="kw"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="margin-top:14px"><ellipse cx="20" cy="50" rx="10" ry="4"/><path d="M10 50v-6c0 2 4.5 4 10 4s10-2 10-4v6"/><ellipse cx="44" cy="22" rx="10" ry="4"/><path d="M34 22v28c0 2 4.5 4 10 4s10-2 10-4V22M34 31c0 2 4.5 4 10 4s10-2 10-4M34 40c0 2 4.5 4 10 4s10-2 10-4"/><path d="M20 34V12M14 18l6-6 6 6"/></svg></div>
-      <p>Those who start ahead gain more: the unequal returns of literacy.</p>
-    </a>
+    <p class="kw" style="margin-top:2.4em"><b>Keyword:</b> <a href="https://new.express.adobe.com/webpage/xsVdXqU2ato5N">Premium Digital Literacy</a>, <a href="https://new.express.adobe.com/webpage/KE0RtZvhaILo5">Discourse</a>, <a href="https://new.express.adobe.com/webpage/NjIJBSVC7loF6">The Matthew Effect</a>, <a href="https://new.express.adobe.com/webpage/5YiR4Dotqz17W">Multiliteracy</a></p>
   </div>
-</section>
 
-<!-- WORKS CITED -->
-<section class="band alt" id="works-cited">
-  <h2>Works Cited</h2>
-  <ul class="cited">
-    <li>Gee, James Paul. &ldquo;The Old and the New in the New Digital Literacies.&rdquo; <i>The Educational Forum</i>, vol. 76, no. 4, 2012, pp. 418-20, <a href="https://doi.org/10.1080/00131725.2012.708622">https://doi.org/10.1080/00131725.2012.708622</a>.</li>
-    <li>&mdash;&mdash;&mdash;. <i>Social Linguistics and Literacies: Ideology in Discourses</i>. 4th ed., Routledge, 2011.</li>
-    <li>Horowitch, Rose. &ldquo;The End of Reading Is Here.&rdquo; <i>The Atlantic</i>, 8 July 2026, <a href="https://www.theatlantic.com/magazine/2026/08/reading-crisis-postliterate-age/687618/">www.theatlantic.com/magazine/2026/08/reading-crisis-postliterate-age/687618/</a>. Accessed 14 Oct. 2026.</li>
-    <li>Kucer, Stephen B. &ldquo;A Multidimensional View of Reading and Writing.&rdquo; <i>Dimensions of Literacy: A Conceptual Base for Teaching Reading and Writing in School Settings</i>, 2nd ed., Lawrence Erlbaum Associates, 2005, pp. 3-14.</li>
-    <li>Noble, Safiya Umoja. <i>Algorithms of Oppression: How Search Engines Reinforce Racism</i>. New York UP, 2018.</li>
-  </ul>
-</section>
+  <div class="col refs" id="works-cited">
+    <h2>Works Cited</h2>
+    <p>Gee, James Paul. &ldquo;The Old and the New in the New Digital Literacies.&rdquo; <i>The Educational Forum</i>, vol. 76, no. 4, 2012, pp. 418-20, <a href="https://doi.org/10.1080/00131725.2012.708622">https://doi.org/10.1080/00131725.2012.708622</a>.</p>
+    <p>&mdash;&mdash;&mdash;. <i>Social Linguistics and Literacies: Ideology in Discourses</i>. 4th ed., Routledge, 2011.</p>
+    <p>Horowitch, Rose. &ldquo;The End of Reading Is Here.&rdquo; <i>The Atlantic</i>, 8 July 2026, <a href="https://www.theatlantic.com/magazine/2026/08/reading-crisis-postliterate-age/687618/">www.theatlantic.com/magazine/2026/08/reading-crisis-postliterate-age/687618/</a>. Accessed 14 Oct. 2026.</p>
+    <p>Kucer, Stephen B. &ldquo;A Multidimensional View of Reading and Writing.&rdquo; <i>Dimensions of Literacy: A Conceptual Base for Teaching Reading and Writing in School Settings</i>, 2nd ed., Lawrence Erlbaum Associates, 2005, pp. 3-14.</p>
+    <p>Noble, Safiya Umoja. <i>Algorithms of Oppression: How Search Engines Reinforce Racism</i>. New York UP, 2018.</p>
+    <p style="padding:0;text-indent:0">CREDITS: Cover illustration and Figure 1 drawn for this page.</p>
+  </div>
+  <hr>
 </main>
 
 <footer>
-  <span>The Literacy Myth &middot; Erin Webreck &middot; ENC 6428: Digital Literacies, Fall 2026</span>
-  <a href="https://enc6428-keywords.my.canva.site/#key-words">&larr; Back to all Key Words</a>
+  <a href="https://enc6428-keywords.my.canva.site/#home">Key Words in Digital Literacies</a>
+  <a href="https://enc6428-keywords.my.canva.site/#key-words">All Key Words</a>
+  <span>ENC 6428 &middot; Fall 2026</span>
+  <a class="up" href="#top" aria-label="Back to top">&uarr;</a>
 </footer>
 
 </body>
