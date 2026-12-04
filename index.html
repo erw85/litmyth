@@ -10,7 +10,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,300;0,400;0,700;1,300;1,400&family=Raleway:wght@300;800;900&display=swap" rel="stylesheet">
 <style>
 /* VOICE: a student Key Word page, like the Adobe Express pages the class site links to: calm, readable, image-led.
-   IDEA: an Adobe Express "Page": full-screen cover, one reading column, full-bleed image bands, splits and numbered figures.
+   IDEA: an Adobe Express "Page": full-screen cover, one reading column, full-bleed image bands and numbered figures.
    PICTURE: a doodled cover of an open book sending up the myth's promises over watercolour blots, like the Hybridity cover.
    COLOUR and TYPE: white column, ink #1d2320, link blue #2f7fae; dark theme borrows the "nightcap" page (#333, #e3e1df, #a6c1d1). Raleway 800/900 + Lato.
    LAYOUT: cover stays put while the page slides over it; 680px column; bands break out full width; dark-grey footer bar. */
@@ -55,11 +55,6 @@ blockquote{margin:1.6em 0;padding:2px 0 2px 20px;border-left:3px solid var(--rul
 .card p{margin:0;font:300 clamp(18px,1.7vw,22px)/1.5 Lato,sans-serif}
 .card cite{display:block;margin-top:12px;font:700 13px/1.3 Lato,sans-serif;font-style:normal;letter-spacing:.06em;text-transform:uppercase;opacity:.9}
 
-/* split: picture bleeds to one edge, text beside it */
-.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:clamp(24px,4vw,64px);margin:clamp(40px,5vw,70px) 0}
-.split .pic{background:var(--tint);min-height:100%;display:grid;place-items:center;padding:clamp(20px,3vw,40px)}
-.split .pic svg{width:100%;max-width:440px;height:auto;display:block;margin:0 auto}
-.split .txt{max-width:560px;padding-right:20px}
 
 
 /* figures */
@@ -68,7 +63,6 @@ figure.wide{max-width:980px;margin:clamp(36px,4vw,56px) auto;padding:0 20px}
 figure img{width:100%;height:auto;background:#fff}
 figcaption{font-size:14.5px;line-height:1.5;text-align:center;margin-top:10px;color:var(--soft)}
 figcaption b{color:var(--ink)}
-.pic figcaption{color:#5b605d}.pic figcaption b{color:#1d2320}
 
 /* premium vs non-premium */
 .vs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:1.6em 0}
@@ -87,8 +81,6 @@ footer .up{position:absolute;right:14px;top:50%;translate:0 -50%;width:44px;heig
 main::after{content:"";display:block;height:clamp(40px,5vw,64px)}
 
 @media(max-width:760px){
-  .split{grid-template-columns:minmax(0,1fr)}
-  .split .txt{padding:0 20px;max-width:680px;margin:0 auto}
   .vs{grid-template-columns:minmax(0,1fr)}
 }
 @media(max-width:480px){footer{padding:12px 64px 12px 16px}}
@@ -187,36 +179,15 @@ main::after{content:"";display:block;height:clamp(40px,5vw,64px)}
     <p class="statement">According to Gee, education&rsquo;s real purpose is to solidify and maintain the existing social hierarchy, rather than produce socioeconomic mobility.</p>
   </div>
 
-  <section class="split" aria-labelledby="dimH">
-    <div class="pic">
-      <figure style="margin:0">
-        <svg viewBox="0 0 400 400" role="img" aria-labelledby="vennT">
-          <title id="vennT">Four overlapping circles labelled linguistic, cognitive, sociocultural and developmental, with literacy where all four meet.</title>
-          <g style="mix-blend-mode:multiply" opacity=".55">
-            <circle cx="150" cy="150" r="112" fill="#f2c94c"/><circle cx="250" cy="150" r="112" fill="#6fb1d6"/>
-            <circle cx="150" cy="250" r="112" fill="#f28b82"/><circle cx="250" cy="250" r="112" fill="#7fc8a9"/>
-          </g>
-          <g fill="none" stroke="#1d2320" stroke-width="2"><circle cx="150" cy="150" r="112"/><circle cx="250" cy="150" r="112"/><circle cx="150" cy="250" r="112"/><circle cx="250" cy="250" r="112"/></g>
-          <g font-family="Raleway,sans-serif" font-weight="800" font-size="12" fill="#1d2320" text-anchor="middle" letter-spacing=".6">
-            <text x="100" y="114">LINGUISTIC</text><text x="300" y="114">COGNITIVE</text>
-            <text x="100" y="292">SOCIO-</text><text x="100" y="308">CULTURAL</text><text x="300" y="292">DEVELOP-</text><text x="300" y="308">MENTAL</text>
-          </g>
-          <rect x="150" y="186" width="100" height="28" rx="14" fill="#ffffff" stroke="#1d2320" stroke-width="2"/>
-          <text x="200" y="205" font-family="Raleway,sans-serif" font-weight="900" font-size="14" fill="#1d2320" text-anchor="middle" letter-spacing="1">LITERACY</text>
-        </svg>
-        <figcaption><b>Figure 1.</b> Kucer&rsquo;s four dimensions of literacy work together.</figcaption>
-      </figure>
-    </div>
-    <div class="txt">
-      <h2 id="dimH" style="margin-top:0">Literacy is multidimensional</h2>
-      <p>Stephen Kucer expands on Gee&rsquo;s ideas, fleshing out the notion that a more holistic and realistic view of literacy considers a much broader framework of influencing factors. Kucer insists that literacy is &ldquo;dynamic and multidimensional&rdquo; (4), with layers of linguistic, cognitive, sociocultural, and developmental dimensions working together to lend breadth and depth to earlier conceptions of literacy.</p>
-      <p style="margin-bottom:0">Horowitch briefly acknowledges the other dimensions of literacy that Kucer talks about, but still holds firm to her belief in the primacy of the linguistic dimension.</p>
-    </div>
-  </section>
+  <div class="col">
+    <h2>Literacy is multidimensional</h2>
+    <p>Stephen Kucer expands on Gee&rsquo;s ideas, fleshing out the notion that a more holistic and realistic view of literacy considers a much broader framework of influencing factors. Kucer insists that literacy is &ldquo;dynamic and multidimensional&rdquo; (4), with layers of linguistic, cognitive, sociocultural, and developmental dimensions working together to lend breadth and depth to earlier conceptions of literacy.</p>
+    <p>Horowitch briefly acknowledges the other dimensions of literacy that Kucer talks about, but still holds firm to her belief in the primacy of the linguistic dimension.</p>
+  </div>
 
   <figure class="wide">
     <img src="images/myth-vs-evidence.png" width="1344" height="812" alt="Chart titled 'The literacy myth promises more than the evidence delivers.' Four promises on the left each point to evidence on the right. Logical, abstract thinking (Luria's peasants, via Horowitch) leads to 'Not from literacy alone': Vai literacy learned outside school brought no such gain (Scribner and Cole; Gee 55-56). Economic development and wealth (Gee, Social Linguistics 47) leads to 'Sweden: literate but poor': near-universal reading amid widespread poverty, no economic takeoff (Gee 53). Equality, democracy, morality (Gee, Kucer) leads to 'Literacy taught conformity': Swedish reading served church and state, not dissent or critique (Gee 54-55). Equal rewards for every reader leads to 'Two grades, unequal returns': 20% of adults read 80% of books (Horowitch); Matthew Effect (Gee, 'Old and the New' 419-20).">
-    <figcaption><b>Figure 2.</b> The literacy myth promises more than the evidence delivers. <i>Image generated using Claude Opus 5.5 from a table created by me.</i></figcaption>
+    <figcaption><b>Figure 1.</b> The literacy myth promises more than the evidence delivers. <i>Image generated using Claude Opus 5.5 from a table created by me.</i></figcaption>
   </figure>
 
   <div class="col">
@@ -241,7 +212,7 @@ main::after{content:"";display:block;height:clamp(40px,5vw,64px)}
     <p>Horowitch, Rose. &ldquo;The End of Reading Is Here.&rdquo; <i>The Atlantic</i>, 8 July 2026, <a href="https://www.theatlantic.com/magazine/2026/08/reading-crisis-postliterate-age/687618/">www.theatlantic.com/magazine/2026/08/reading-crisis-postliterate-age/687618/</a>. Accessed 14 Oct. 2026.</p>
     <p>Kucer, Stephen B. &ldquo;A Multidimensional View of Reading and Writing.&rdquo; <i>Dimensions of Literacy: A Conceptual Base for Teaching Reading and Writing in School Settings</i>, 2nd ed., Lawrence Erlbaum Associates, 2005, pp. 3-14.</p>
     <p>Noble, Safiya Umoja. <i>Algorithms of Oppression: How Search Engines Reinforce Racism</i>. New York UP, 2018.</p>
-    <p style="padding:0;text-indent:0">CREDITS: Cover illustration and Figure 1 drawn for this page.</p>
+    <p style="padding:0;text-indent:0">CREDITS: Cover illustration drawn for this page.</p>
   </div>
   <hr>
 </main>
